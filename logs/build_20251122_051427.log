@@ -1,0 +1,6 @@
+2025-11-22 05:14:27 ▶ === Docker Build & Push ===
+2025-11-22 05:14:27 ▶ Project Image:  PROJECT_NAME-app
+2025-11-22 05:14:27 ▶ GitHub User:   vinnayjaydev
+2025-11-22 05:14:28 ▶ Remote Latest: ghcr.io/vinnayjaydev/PROJECT_NAME-app:latest
+2025-11-22 05:14:28 ▶ Remote Cache:  ghcr.io/vinnayjaydev/PROJECT_NAME-app:buildcache
+2025-11-22 05:14:30 ❌ Docker is not running.

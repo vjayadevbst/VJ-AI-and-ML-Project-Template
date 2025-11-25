@@ -1,0 +1,33 @@
+name: Cleanup Old Workflow Runs
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # Runs daily at midnight
+  workflow_dispatch:
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Delete old workflow runs
+        uses: Mattraks/delete-workflow-runs@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          
+          # Keep only last 24 hours of runs
+          retain_days: 1
+          
+          # Always keep at least 3 most recent runs
+          keep_minimum_runs: 3
+
+          # Delete runs that match these conclusions
+          delete_run_by_conclusion_pattern: |
+            failure
+            cancelled
+
+          # Apply cleanup to every workflow
+          delete_workflow_pattern: ".*"
+
+          dry_run: false

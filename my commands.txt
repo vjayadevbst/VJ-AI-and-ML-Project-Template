@@ -1,0 +1,31 @@
+Run image locally commands 
+
+./docker_image_build_and_push.sh 
+
+vinna@Vin MINGW64 /d/Machine Learning and AI Projects/lagsense (feature/rebuild-image)
+docker login ghcr.io -u vinnayjaydev
+Password: git token
+
+
+docker ps 
+docker stop <container id>
+
+
+./docker_image_build_and_push.sh                # normal cached build
+./docker_image_build_and_push.sh --clean        
+#Remove all stpooed containers
+
+ 
+docker rm -f $(docker ps -aq)
+docker pull ghcr.io/vinnayjaydev/project_name-app:latest 
+docker run --rm --init -p 7860:7860 ghcr.io/vinnayjaydev/project_name-app:latest
+
+
+commad to push to git 
+git add .
+git commit -m "message"
+
+git push --set-upstream origin feature/rebuild-image 
+
+
+

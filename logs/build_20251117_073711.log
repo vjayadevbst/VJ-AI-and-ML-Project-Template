@@ -1,0 +1,11 @@
+Mon Nov 17 07:37:11 IST 2025 ▶ === LagSense Docker Build & Push (GHCR) ===
+Mon Nov 17 07:37:11 IST 2025 ▶ Local image:  lagsense-app:latest
+Mon Nov 17 07:37:11 IST 2025 ▶ Remote image: ghcr.io/vinnayjaydev/lagsense-app:latest
+Mon Nov 17 07:37:12 IST 2025 ▶ [0/4] Attempting remote cache pull: ghcr.io/vinnayjaydev/lagsense-app:latest
+latest: Pulling from vinnayjaydev/lagsense-app
+Digest: sha256:7a13ce24e46310e795fe7db3753a21f049612cb476535b4b89306953c20b8526
+Status: Image is up to date for ghcr.io/vinnayjaydev/lagsense-app:latest
+ghcr.io/vinnayjaydev/lagsense-app:latest
+Mon Nov 17 07:37:14 IST 2025 ▶   ✓ Remote cache available
+Mon Nov 17 07:37:14 IST 2025 ▶ [1/4] Building image using buildx
+Mon Nov 17 07:37:14 IST 2025 ▶   using --cache-from ghcr.io/vinnayjaydev/lagsense-app:latest

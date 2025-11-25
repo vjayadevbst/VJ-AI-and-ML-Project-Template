@@ -1,0 +1,7 @@
+2025-11-23 16:04:16 ▶ === Docker Build & Push ===
+2025-11-23 16:04:16 ▶ Project Image:  project_name-app
+2025-11-23 16:04:16 ▶ GitHub User:   vinnayjaydev
+2025-11-23 16:04:16 ▶ Remote Latest: ghcr.io/vinnayjaydev/project_name-app:latest
+2025-11-23 16:04:16 ▶ Remote Cache:  ghcr.io/vinnayjaydev/project_name-app:buildcache
+2025-11-23 16:04:17 ▶ [1/4] Building Docker image...
+2025-11-23 16:04:18 ▶ 📦 Using remote cache (best effort): ghcr.io/vinnayjaydev/project_name-app:buildcache

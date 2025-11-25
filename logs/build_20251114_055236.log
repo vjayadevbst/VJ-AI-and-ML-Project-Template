@@ -1,0 +1,21 @@
+Fri Nov 14 05:52:37 IST 2025 ▶ === LagSense Docker Build & Push (GHCR) ===
+Fri Nov 14 05:52:37 IST 2025 ▶ Local image:  lagsense-app:latest
+Fri Nov 14 05:52:37 IST 2025 ▶ Remote image: ghcr.io/vinnayjaydev/lagsense-app:latest
+Fri Nov 14 05:52:39 IST 2025 ▶ [0/4] Attempting remote cache pull: ghcr.io/vinnayjaydev/lagsense-app:latest
+latest: Pulling from vinnayjaydev/lagsense-app
+Digest: sha256:fb8c3a3ee949439d8cbe175f8e74ec3f57df4acb90e85cf5e0c98ea2e8763c5c
+Status: Image is up to date for ghcr.io/vinnayjaydev/lagsense-app:latest
+ghcr.io/vinnayjaydev/lagsense-app:latest
+Fri Nov 14 05:52:41 IST 2025 ▶   ✓ Remote cache available
+Fri Nov 14 05:52:41 IST 2025 ▶ [1/4] Building image using buildx
+Fri Nov 14 05:52:41 IST 2025 ▶   using --cache-from ghcr.io/vinnayjaydev/lagsense-app:latest
+Fri Nov 14 05:52:48 IST 2025 ▶ [2/4] Tagging images
+Fri Nov 14 05:52:49 IST 2025 ▶ [3/4] Skipping login (local mode). Ensure: docker login ghcr.io
+Fri Nov 14 05:52:49 IST 2025 ▶ [4/4] Pushing to GHCR...
+Fri Nov 14 05:52:57 IST 2025 ▶ ✓ Image pushed:
+Fri Nov 14 05:52:57 IST 2025 ▶   - ghcr.io/vinnayjaydev/lagsense-app:latest
+Fri Nov 14 05:52:57 IST 2025 ▶   - ghcr.io/vinnayjaydev/lagsense-app:sha-a429ff9
+Fri Nov 14 05:52:57 IST 2025 ▶ Pruning dangling images...
+Fri Nov 14 05:52:58 IST 2025 ▶ Done.
+Fri Nov 14 05:52:58 IST 2025 ▶ Run locally:
+Fri Nov 14 05:52:58 IST 2025 ▶   docker run -p 8501:8501 ghcr.io/vinnayjaydev/lagsense-app:latest

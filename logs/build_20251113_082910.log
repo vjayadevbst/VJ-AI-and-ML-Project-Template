@@ -1,0 +1,6 @@
+Thu Nov 13 08:29:10 IST 2025 ▶ 🧹 Full rebuild (--clean)
+Thu Nov 13 08:29:10 IST 2025 ▶ === LagSense Docker Build & Push (GHCR) ===
+Thu Nov 13 08:29:10 IST 2025 ▶ Local image:  lagsense-app:latest
+Thu Nov 13 08:29:10 IST 2025 ▶ Remote image: ghcr.io/vinnayjaydev/lagsense-app:latest
+Thu Nov 13 08:29:12 IST 2025 ▶ [1/4] Building image using buildx
+Thu Nov 13 08:29:12 IST 2025 ▶   (no cache build)

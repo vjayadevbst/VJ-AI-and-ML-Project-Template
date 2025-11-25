@@ -1,0 +1,4 @@
+Fri Nov 14 05:51:54 IST 2025 ▶ === LagSense Docker Build & Push (GHCR) ===
+Fri Nov 14 05:51:54 IST 2025 ▶ Local image:  lagsense-app:latest
+Fri Nov 14 05:51:54 IST 2025 ▶ Remote image: ghcr.io/vinnayjaydev/lagsense-app:latest
+Fri Nov 14 05:51:56 IST 2025 ERROR: Docker is not running.

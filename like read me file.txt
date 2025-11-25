@@ -1,0 +1,14 @@
+GHCR
+# replace with your GitHub username (or org) and pipe PAT
+echo git-token | docker login ghcr.io -u vinnayjaydev --password-stdin
+
+docker tag lagsense-app:latest ghcr.io/vinnayjaydev/lagsense-app:latest
+
+# then run (fast build)
+./build_and_push.sh
+
+# or full clean rebuild
+./build_and_push.sh --clean
+
+# override tag & user:
+GITHUB_USER=vinnayjaydev TAG="v0.2.0" ./build_and_push.sh --clean

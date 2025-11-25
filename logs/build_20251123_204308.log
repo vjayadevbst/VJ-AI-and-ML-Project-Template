@@ -1,0 +1,19 @@
+2025-11-23 20:43:08 ▶ === Docker Build & Push ===
+2025-11-23 20:43:09 ▶ Project Image:  project_name-app
+2025-11-23 20:43:09 ▶ GitHub User:   vinnayjaydev
+2025-11-23 20:43:09 ▶ Remote Latest: ghcr.io/vinnayjaydev/project_name-app:latest
+2025-11-23 20:43:09 ▶ Remote Cache:  ghcr.io/vinnayjaydev/project_name-app:buildcache
+2025-11-23 20:43:10 ▶ [1/4] Building Docker image...
+2025-11-23 20:43:10 ▶ 📦 Using remote cache (best effort): ghcr.io/vinnayjaydev/project_name-app:buildcache
+2025-11-23 20:43:34 ▶ [2/4] Tagging image…
+2025-11-23 20:43:35 ▶ [3/4] Logging into GHCR…
+2025-11-23 20:43:35 ▶ ⚠️ GITHUB_TOKEN not set — skipping automatic login.
+2025-11-23 20:43:36 ▶ [4/4] Pushing images…
+2025-11-23 20:43:46 ▶ Cache push skipped (not critical).
+2025-11-23 20:43:46 ▶ ✅ Successfully pushed:
+2025-11-23 20:43:46 ▶   • ghcr.io/vinnayjaydev/project_name-app:latest
+2025-11-23 20:43:46 ▶   • ghcr.io/vinnayjaydev/project_name-app:sha-e68067d
+2025-11-23 20:43:46 ▶   • ghcr.io/vinnayjaydev/project_name-app:buildcache
+2025-11-23 20:43:46 ▶ 🎉 Build + push complete!
+2025-11-23 20:43:46 ▶ Run locally with:
+2025-11-23 20:43:46 ▶   docker run -p 8501:8501 ghcr.io/vinnayjaydev/project_name-app:latest

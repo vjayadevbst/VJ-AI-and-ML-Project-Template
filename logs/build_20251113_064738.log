@@ -1,0 +1,24 @@
+2025-11-13T06:47:38+0530 ▶ ⚡ Fast build mode (cached build)
+2025-11-13T06:47:38+0530 ▶ === LagSense Build & Push (GHCR) ===
+2025-11-13T06:47:39+0530 ▶ Local image: lagsense-app:latest
+2025-11-13T06:47:39+0530 ▶ Remote image: ghcr.io/vinnayjaydev/lagsense-app:latest
+2025-11-13T06:47:41+0530 ▶ [0/4] Attempting to pull ghcr.io/vinnayjaydev/lagsense-app:latest to reuse remote layers (if present)
+2025-11-13T06:47:44+0530 ▶   -> pulled remote image; will use as cache source
+2025-11-13T06:47:44+0530 ▶ [1/4] Building (cached): lagsense-app:latest
+2025-11-13T06:47:44+0530 ▶   -> using --cache-from ghcr.io/vinnayjaydev/lagsense-app:latest
+2025-11-13T06:47:53+0530 ▶ [2/4] Tagging:
+2025-11-13T06:47:53+0530 ▶   -> lagsense-app:latest  =>  ghcr.io/vinnayjaydev/lagsense-app:latest
+2025-11-13T06:47:54+0530 ▶   -> lagsense-app:latest  =>  ghcr.io/vinnayjaydev/lagsense-app:sha-0001804
+2025-11-13T06:47:55+0530 ▶ [3/4] Skipping automated login. Ensure you ran 'docker login ghcr.io' locally if needed.
+2025-11-13T06:47:55+0530 ▶ [4/4] Pushing images to ghcr.io ...
+2025-11-13T06:48:03+0530 ▶ Cleaning up dangling images (docker image prune -f)
+2025-11-13T06:48:04+0530 ▶ ✅ Done. Pushed:
+2025-11-13T06:48:04+0530 ▶   - ghcr.io/vinnayjaydev/lagsense-app:latest
+2025-11-13T06:48:05+0530 ▶   - ghcr.io/vinnayjaydev/lagsense-app:sha-0001804
+2025-11-13T06:48:05+0530 ▶ To run locally: docker run -p 8501:8501 ghcr.io/vinnayjaydev/lagsense-app:latest
+2025-11-13T06:48:05+0530 ▶ ⚠️  --clean-all requested — this will REMOVE ALL LOCAL DOCKER IMAGES
+2025-11-13T06:48:10+0530 ▶ Stopping and removing all containers...
+2025-11-13T06:48:14+0530 ▶ Removing all images...
+2025-11-13T06:48:24+0530 ▶ All images removed.
+---
+Exited with code 0 at 2025-11-13T06:48:24+0530

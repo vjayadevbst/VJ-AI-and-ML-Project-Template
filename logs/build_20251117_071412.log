@@ -1,0 +1,42 @@
+Mon Nov 17 07:14:13 IST 2025 ▶ === LagSense Docker Build & Push (GHCR) ===
+Mon Nov 17 07:14:13 IST 2025 ▶ Local image:  lagsense-app:latest
+Mon Nov 17 07:14:13 IST 2025 ▶ Remote image: ghcr.io/vinnayjaydev/lagsense-app:latest
+Mon Nov 17 07:14:14 IST 2025 ▶ [0/4] Attempting remote cache pull: ghcr.io/vinnayjaydev/lagsense-app:latest
+latest: Pulling from vinnayjaydev/lagsense-app
+1f5d19217457: Pulling fs layer
+c0faed5449ee: Pulling fs layer
+d1d676050d6c: Pulling fs layer
+2c7e6bcd6f60: Pulling fs layer
+e30ae834892c: Pulling fs layer
+2bf58a241376: Pulling fs layer
+866bc2e77d48: Pulling fs layer
+1f5d19217457: Download complete
+d1d676050d6c: Download complete
+2c7e6bcd6f60: Download complete
+e30ae834892c: Download complete
+2bf58a241376: Download complete
+e30ae834892c: Pull complete
+866bc2e77d48: Download complete
+866bc2e77d48: Pull complete
+c0faed5449ee: Download complete
+d1d676050d6c: Pull complete
+c0faed5449ee: Pull complete
+1f5d19217457: Pull complete
+2c7e6bcd6f60: Pull complete
+2bf58a241376: Pull complete
+Digest: sha256:d914acec3bab35a661413b74337e973656d4625b927446dd0be37a7536f76e65
+Status: Downloaded newer image for ghcr.io/vinnayjaydev/lagsense-app:latest
+ghcr.io/vinnayjaydev/lagsense-app:latest
+Mon Nov 17 07:16:08 IST 2025 ▶   ✓ Remote cache available
+Mon Nov 17 07:16:08 IST 2025 ▶ [1/4] Building image using buildx
+Mon Nov 17 07:16:08 IST 2025 ▶   using --cache-from ghcr.io/vinnayjaydev/lagsense-app:latest
+Mon Nov 17 07:23:23 IST 2025 ▶ [2/4] Tagging images
+Mon Nov 17 07:23:24 IST 2025 ▶ [3/4] Skipping login (local mode). Ensure: docker login ghcr.io
+Mon Nov 17 07:23:24 IST 2025 ▶ [4/4] Pushing to GHCR...
+Mon Nov 17 07:24:59 IST 2025 ▶ ✓ Image pushed:
+Mon Nov 17 07:24:59 IST 2025 ▶   - ghcr.io/vinnayjaydev/lagsense-app:latest
+Mon Nov 17 07:24:59 IST 2025 ▶   - ghcr.io/vinnayjaydev/lagsense-app:sha-db27ff9
+Mon Nov 17 07:24:59 IST 2025 ▶ Pruning dangling images...
+Mon Nov 17 07:25:01 IST 2025 ▶ Done.
+Mon Nov 17 07:25:01 IST 2025 ▶ Run locally:
+Mon Nov 17 07:25:01 IST 2025 ▶   docker run -p 8501:8501 ghcr.io/vinnayjaydev/lagsense-app:latest

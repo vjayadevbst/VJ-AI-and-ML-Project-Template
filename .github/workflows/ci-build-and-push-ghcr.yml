@@ -1,0 +1,176 @@
+name: CI — Build & Push to GHCR
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*.*.*"]
+
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+
+  # ============================================================
+  # Load .env + detect FIRST BUILD
+  # ============================================================
+  load-env:
+    runs-on: ubuntu-latest
+
+    outputs:
+      REGISTRY: ${{ steps.export.outputs.REGISTRY }}
+      DOCKER_IMAGE_NAME: ${{ steps.export.outputs.DOCKER_IMAGE_NAME }}
+      DOCKERFILE_PATH: ${{ steps.export.outputs.DOCKERFILE_PATH }}
+      IS_FIRST_BUILD: ${{ steps.check-image.outputs.IS_FIRST_BUILD }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load .env variables
+        id: export
+        shell: bash
+        run: |
+          set -a
+          source .env
+          set +a
+
+          echo "REGISTRY=$REGISTRY" >> $GITHUB_OUTPUT
+          echo "DOCKER_IMAGE_NAME=$DOCKER_IMAGE_NAME" >> $GITHUB_OUTPUT
+          echo "DOCKERFILE_PATH=$DOCKERFILE_PATH" >> $GITHUB_OUTPUT
+
+      - name: Check if GHCR image exists (FIRST BUILD detection)
+        id: check-image
+        run: |
+          IMAGE="${{ steps.export.outputs.REGISTRY }}/${{ github.repository_owner }}/${{ steps.export.outputs.DOCKER_IMAGE_NAME }}:latest"
+          echo "Checking image: $IMAGE"
+
+          # Use Buildx imagetools instead of docker engine
+          if docker buildx imagetools inspect "$IMAGE" >/dev/null 2>&1; then
+            echo "IS_FIRST_BUILD=false" >> $GITHUB_OUTPUT
+          else
+            echo "IS_FIRST_BUILD=true" >> $GITHUB_OUTPUT
+          fi
+
+
+  # ============================================================
+  # Detect whether Docker image needs rebuild
+  # ============================================================
+  filter-changes:
+    runs-on: ubuntu-latest
+    needs: load-env
+
+    outputs:
+      image_changed: ${{ steps.filter.outputs.image }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check if relevant files changed
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            image:
+              - '${{ needs.load-env.outputs.DOCKERFILE_PATH }}'
+              - 'requirements.txt'
+              - '**/*.py'
+              - 'src/**'
+
+
+  # ============================================================
+  # PR Build (only when needed)
+  # ============================================================
+  pr-build:
+    runs-on: ubuntu-latest
+    needs: [load-env, filter-changes]
+    if: github.event_name == 'pull_request' && needs.filter-changes.outputs.image_changed == 'true'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build PR Image
+        run: |
+          docker build \
+            -f "${{ needs.load-env.outputs.DOCKERFILE_PATH }}" \
+            -t test-${{ github.sha }} .
+
+
+  # ============================================================
+  # Build & Push (FIRST TIME or changes detected)
+  # ============================================================
+  build-and-push:
+    runs-on: ubuntu-latest
+    needs: [load-env, filter-changes]
+
+    if: >
+      github.event_name == 'push' &&
+      (needs.filter-changes.outputs.image_changed == 'true' ||
+       needs.load-env.outputs.IS_FIRST_BUILD == 'true')
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ needs.load-env.outputs.REGISTRY }}
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Determine Tags
+        id: vars
+        run: |
+          echo "sha_tag=sha-${GITHUB_SHA}" >> $GITHUB_OUTPUT
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "release_tag=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+          else
+            echo "release_tag=latest" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Cache Docker Layers
+        uses: actions/cache@v4
+        with:
+          path: /tmp/.buildx-cache
+          key: ${{ runner.os }}-buildx-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-buildx-
+
+      - name: Build & Push Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          dockerfile: ${{ needs.load-env.outputs.DOCKERFILE_PATH }}
+          push: true
+          platforms: linux/amd64
+
+          cache-from: type=registry,ref=${{ needs.load-env.outputs.REGISTRY }}/${{ github.repository_owner }}/${{ needs.load-env.outputs.DOCKER_IMAGE_NAME }}-cache:latest
+          cache-to: type=registry,ref=${{ needs.load-env.outputs.REGISTRY }}/${{ github.repository_owner }}/${{ needs.load-env.outputs.DOCKER_IMAGE_NAME }}-cache:latest,mode=max
+
+          tags: |
+            ${{ needs.load-env.outputs.REGISTRY }}/${{ github.repository_owner }}/${{ needs.load-env.outputs.DOCKER_IMAGE_NAME }}:${{ steps.vars.outputs.release_tag }}
+            ${{ needs.load-env.outputs.REGISTRY }}/${{ github.repository_owner }}/${{ needs.load-env.outputs.DOCKER_IMAGE_NAME }}:${{ steps.vars.outputs.sha_tag }}
+
+      - name: Summary
+        run: |
+          echo "✔ Image built & pushed!"
+          echo "release_tag=${{ steps.vars.outputs.release_tag }}"
+          echo "sha_tag=${{ steps.vars.outputs.sha_tag }}"
+          echo "FIRST_BUILD=${{ needs.load-env.outputs.IS_FIRST_BUILD }}"
+
+
+  # ============================================================
+  # No-Op
+  # ============================================================
+  no-op:
+    runs-on: ubuntu-latest
+    needs: [load-env, filter-changes]
+    if: needs.filter-changes.outputs.image_changed != 'true'
+    steps:
+      - run: echo "No changes detected — skipping build."

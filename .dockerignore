@@ -1,0 +1,10 @@
+.git
+__pycache__/
+data/
+notebooks/
+models/*.pt
+models/*.pkl
+*.ipynb
+*.csv
+*.tar
+.env

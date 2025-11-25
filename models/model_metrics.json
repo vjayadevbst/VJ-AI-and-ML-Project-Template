@@ -1,0 +1,7 @@
+{
+    "auc": null,
+    "f1": null,
+    "precision": null,
+    "recall": null,
+    "notes": "Metrics will be written here after training."
+}

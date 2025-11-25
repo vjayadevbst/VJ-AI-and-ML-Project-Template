@@ -1,0 +1,85 @@
+name: Deploy to HuggingFace Space
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      # =============================
+      # Load .env into GitHub Actions
+      # =============================
+      - name: Load .env
+        id: load-env
+        shell: bash
+        run: |
+          set -a
+          source .env
+          set +a
+
+          echo "HF_REPO_ID=${HF_REPO_ID}" >> $GITHUB_ENV
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install Dependencies
+        run: pip install huggingface_hub
+
+      - name: Deploy to HuggingFace Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO_ID: ${{ env.HF_REPO_ID }}
+        run: |
+          python3 - << 'EOF'
+          import os, subprocess
+          from huggingface_hub import HfApi, create_repo
+          from huggingface_hub.utils import RepositoryNotFoundError
+
+          repo_id = os.environ["HF_REPO_ID"]
+          token = os.environ["HF_TOKEN"]
+
+          print("Deploying to HF:", repo_id)
+
+          api = HfApi()
+
+          # 1) Ensure space exists
+          try:
+              api.list_repo_files(repo_id=repo_id, repo_type="space")
+              print("✔ Space exists")
+          except RepositoryNotFoundError:
+              print("Creating NEW Docker Space...")
+              create_repo(
+                  repo_id=repo_id,
+                  repo_type="space",
+                  private=True,
+                  exist_ok=True,
+                  space_sdk="docker",   # 🔥 correct SDK
+                  token=token
+              )
+              print("✔ Space created")
+
+          # 2) Upload full repo always (Docker Spaces always need all files)
+          print("📤 Uploading repository to Space...")
+          api.upload_folder(
+              folder_path=".",
+              repo_id=repo_id,
+              repo_type="space",
+              token=token,
+              commit_message="Deploy Docker app"
+          )
+
+          print("🔄 Restarting Space...")
+          api.restart_space(repo_id=repo_id, token=token)
+
+          print("🎉 Deployment complete.")
+          EOF

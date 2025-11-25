@@ -1,0 +1,18 @@
+2025-11-18 09:03:13 ▶ === LagSense Docker Build & Push ===
+2025-11-18 09:03:13 ▶ Local image:  lagsense-app:latest
+2025-11-18 09:03:13 ▶ Remote image: ghcr.io/vinnayjaydev/lagsense-app:latest
+2025-11-18 09:03:13 ▶ Cache target: ghcr.io/vinnayjaydev/lagsense-app:buildcache
+2025-11-18 09:03:15 ▶ [1/4] Building image...
+2025-11-18 09:03:15 ▶ 📦 Using remote cache (if exists): ghcr.io/vinnayjaydev/lagsense-app:buildcache
+2025-11-18 09:03:34 ▶ [2/4] Tagging image…
+2025-11-18 09:03:35 ▶ [3/4] GHCR Login
+2025-11-18 09:03:35 ▶ Skipping login. Run manually: docker login ghcr.io
+2025-11-18 09:03:35 ▶ [4/4] Pushing images…
+2025-11-18 09:03:43 ▶ Cache push skipped (not critical)
+2025-11-18 09:03:43 ▶ ✅ Successfully pushed:
+2025-11-18 09:03:43 ▶   • ghcr.io/vinnayjaydev/lagsense-app:latest
+2025-11-18 09:03:43 ▶   • ghcr.io/vinnayjaydev/lagsense-app:sha-991927f
+2025-11-18 09:03:43 ▶   • ghcr.io/vinnayjaydev/lagsense-app:buildcache (cache)
+2025-11-18 09:03:43 ▶ 🎉 Build + push done!
+2025-11-18 09:03:43 ▶ Run locally via:
+2025-11-18 09:03:43 ▶   docker run -p 8501:8501 ghcr.io/vinnayjaydev/lagsense-app:latest
